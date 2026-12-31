@@ -3,8 +3,7 @@ package eu.ha3.presencefootsteps.compat;
 import java.util.List;
 import java.util.Set;
 
-
-import net.neoforged.fml.ModList;
+import net.neoforged.fml.loading.LoadingModList;
 import org.objectweb.asm.tree.ClassNode;
 import org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin;
 import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
@@ -23,7 +22,7 @@ public class PFMixinPlugin implements IMixinConfigPlugin {
     @Override
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
         if (mixinClassName.startsWith(MIXIN_PACKAGE) && mixinClassName.contains("create")) {
-            return ModList.get().isLoaded("create");
+            return LoadingModList.get().getModFileById("create") != null;
         }
         return true;
     }
